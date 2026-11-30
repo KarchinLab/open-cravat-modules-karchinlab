@@ -1,0 +1,57 @@
+title: VICC MetaKB
+version: 1.0.0
+type: annotator
+level: variant
+input_format: crx
+datasource: MetaKB Jr. API snapshot 2026-11-20
+description: Harmonized cancer variant interpretations from CIViC and MOAlmanac, aggregated by the VICC Meta-Knowledgebase.
+tags:
+  - cancer
+  - clinical relevance
+  - literature
+requires:
+  - wgmetakb
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://www.opencravat.org/
+  citation: 'Wagner AH et al. A harmonized meta-knowledgebase of clinical interpretations of somatic genomic variants in cancer. Nature Genetics. 2020;52:448-457. doi:10.1038/s41588-020-0603-8.'
+output_columns:
+  - name: assertion_count
+    title: Assertions
+    type: int
+    width: 80
+    hidden: true
+    desc: Number of distinct MetaKB assertions matched by genomic allele, versioned transcript change, or protein change.
+  - name: max_stars
+    title: Top Rating
+    type: int
+    width: 70
+    hidden: true
+    desc: Highest MetaKB star rating among the matching assertions.
+  - name: therapeutic
+    title: Therapeutic
+    type: string
+    width: 270
+    hidden: false
+    desc: Therapies with supporting therapeutic-response assertions, with predicted effect and disease.
+  - name: diagnostic
+    title: Diagnostic
+    type: string
+    width: 230
+    hidden: false
+    desc: Diseases with supporting diagnostic assertions.
+  - name: prognostic
+    title: Prognostic
+    type: string
+    width: 80
+    hidden: false
+    desc: Diseases with supporting prognostic assertions and the reported outcome.
+  - name: assertions
+    title: Assertions (JSON)
+    type: string
+    width: 500
+    hidden: true
+    filterable: false
+    desc: One object per matching assertion with disease, therapy, evidence, star rating, match type, and links to the CIViC and MOAlmanac source records.
