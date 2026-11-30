@@ -1,0 +1,13 @@
+title: MaveDB
+version: 1.0.0
+type: webviewerwidget
+required_annotator: mavedb
+description: Displays individual MaveDB assay results for the selected variant.
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://www.opencravat.org/
+tags:
+  - visualization
+hidden: true
