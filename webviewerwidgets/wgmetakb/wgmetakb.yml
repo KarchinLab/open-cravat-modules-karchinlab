@@ -1,0 +1,13 @@
+title: VICC MetaKB
+version: 1.0.0
+type: webviewerwidget
+required_annotator: metakb
+description: Displays MetaKB assertions for the selected variant with links to CIViC and MOAlmanac source records.
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://www.opencravat.org/
+tags:
+  - visualization
+hidden: true
