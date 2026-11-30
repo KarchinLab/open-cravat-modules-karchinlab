@@ -1,0 +1,33 @@
+title: E2G Enhancers
+version: 1.0.0
+type: annotator
+level: variant
+input_format: crv
+datasource: Stanford Enhancer2Gene Enhancers (GRCh38, 2026-06-15)
+description: Candidate enhancer elements overlapping each variant, with element classes and genomic coordinates.
+tags:
+  - non coding
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://e2g.stanford.edu/downloads
+  citation: Stanford Enhancer2Gene portal, Enhancers dataset.
+output_columns:
+  - name: overlap_count
+    title: Overlapping Enhancers
+    type: int
+    width: 140
+    desc: Number of overlapping records in the imported Enhancers dataset.
+  - name: classes
+    title: Element Classes
+    type: string
+    width: 140
+    desc: Distinct source element classes represented among the overlaps.
+  - name: matches
+    title: Enhancer Records (JSON)
+    type: string
+    width: 350
+    filterable: false
+    hidden: true
+    desc: GRCh38 chromosome, zero-based start, exclusive end, element class and source identifier when available.
