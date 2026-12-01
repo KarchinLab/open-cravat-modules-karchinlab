@@ -1,4 +1,4 @@
-datasource: v5.0.263
+datasource: v5.0.264
 description: Comprehensive interaction repository
 developer:
   citation: 'Oughtred R, Stark C, Breitkreutz BJ, et al. (2018). The BioGRID interaction
@@ -45,6 +45,7 @@ version: 3.9.15
 requires:
 - wgbiogrid
 release-note:
+  3.9.15: updated with v.5.0.264 Biogrid data
   3.9.14: updated with v.5.0.263 Biogrid data
   3.9.14: updated with v.5.0.262 Biogrid data
   3.9.13: updated with v.5.0.261 Biogrid data
