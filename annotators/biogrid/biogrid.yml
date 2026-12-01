@@ -41,12 +41,12 @@ tags:
 - networks
 title: BioGRID
 type: annotator
-version: 3.9.15
+version: 3.9.16
 requires:
 - wgbiogrid
 release-note:
-  3.9.15: updated with v.5.0.264 Biogrid data
-  3.9.14: updated with v.5.0.263 Biogrid data
+  3.9.16: updated with v.5.0.264 Biogrid data
+  3.9.15: updated with v.5.0.263 Biogrid data
   3.9.14: updated with v.5.0.262 Biogrid data
   3.9.13: updated with v.5.0.261 Biogrid data
   3.9.12: updated with v.5.0.260 Biogrid data
