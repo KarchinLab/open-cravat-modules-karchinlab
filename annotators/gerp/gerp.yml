@@ -50,12 +50,11 @@ tags:
 - evolution
 title: GERP++
 type: annotator
-version: 3.7.1
-release-note:
-  3.7.0: return None if no annotation
+version: 3.7.2
 requires:
 - wggerp
 release_note:
+  3.7.2: update ACMG usage note
   3.7.1: fix amcg category name
   3.7.0: pathogenicity calibration results.
   3.6.2: non-canonical chrom support for older oc versions
