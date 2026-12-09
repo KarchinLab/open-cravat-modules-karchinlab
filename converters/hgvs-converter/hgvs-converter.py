@@ -36,10 +36,10 @@ class CravatConverter(BaseConverter):
     def __init__(self):
         super().__init__()
         self.api_url = self.conf['api_url']
+        self.api_params = self.conf['api_params']
+        self.api_test_params = self.conf['api_test_params']
         self.batch_size = self.conf.get('batch_size', 10000)
-        self.coordinates_endpoint = self.api_url + '/coordinates_all'
         self.format_name = 'hgvs'
-        self.valid_sequence_types = ['c', 'g', 'm', 'n', 'o', 'p', 'r']
         self.exc_handler = None
 
     def _initialize_dict(self, line_number, line):
@@ -66,8 +66,6 @@ class CravatConverter(BaseConverter):
             return False, 'HGVS token incorrectly formatted'
         desc_parts = parts[1].split('.')
         if len(desc_parts) != 2:
-            return False, 'HGVS token incorrectly formatted'
-        if desc_parts[0] not in self.valid_sequence_types:
             return False, 'HGVS token incorrectly formatted'
         return True, ''
 
@@ -118,34 +116,49 @@ class CravatConverter(BaseConverter):
 
     def setup(self, f):
         """Ensure connection to the HGVS API, raise exception if anything goes wrong"""
-        r = requests.get(f'{self.api_url}/hello', timeout=2)
+        r = requests.get(f'{self.api_url}/{self.api_test_params}', timeout=2)
         r.raise_for_status()
 
     def _call_api(self, hgvs_wdicts):
         hgvs_list = [x['hgvs'] for x in hgvs_wdicts]
-        data = {'hgvs': hgvs_list}
-        headers = {'Content-Type': 'application/json'}
-        r = requests.post(self.coordinates_endpoint, data=json.dumps(data), headers=headers)
-        r.raise_for_status()
+        post_data = '\n'.join(hgvs_list)
+        resp = requests.post(f'{self.api_url}/{self.api_params}', data=post_data)
+        resp.raise_for_status()
+
         try:
-            js = r.json()
+            results = resp.json()
         except JSONDecodeError:
-            js = f'{{"body": "{r.status_code} - {r.text}"}}'
-        return r.json()
+            results = f'{{"body": "{resp.status_code} - {resp.text}"}}'
+        return results
 
     def _combine_data(self, batch, results):
-        for variant in batch:
+        for variant, result in zip(batch, results):
             hgvs_string = variant.get('hgvs')
-            if hgvs_string in results.get('coordinates'):
-                # add coordinates to wdict
-                result = results.get('coordinates').get(hgvs_string)
-                variant['chrom'] = result.get('chrom')
-                variant['pos'] = result.get('pos')
-                variant['alt_base'] = result.get('alt')
-                variant['ref_base'] = result.get('ref')
-            elif hgvs_string in results.get('errors'):
-                variant['error'] = results.get('errors').get(hgvs_string)
 
+            if 'errorType' in result:
+                variant['error'] = f"{result.get('inputLine', hgvs_string)} : {result.get('message', result.get('description', 'Clingen Allele Registry API unknown error.'))}"
+                continue
+
+            if 'genomicAlleles' not in result:
+                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {variant}"
+                continue
+
+            coordinate_list = result.get('genomicAlleles')
+            hg38_coords = next((c for c in coordinate_list if c.get('referenceGenome', '') == 'GRCh38'), None)
+            if not hg38_coords or 'coordinates' not in hg38_coords:
+                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {variant}"
+                continue
+
+            details = hg38_coords.get('coordinates')[0]
+            variant['chrom'] = f"chr{hg38_coords.get('chromosome')}"
+            variant['pos'] = details.get('start')
+            variant['alt_base'] = details.get('allele')
+            variant['ref_base'] = details.get('referenceAllele')
+            # add oc ins / del formatting
+            if not variant['alt_base']:
+                variant['alt_base'] = '-'
+            if not variant['ref_base']:
+                variant['ref_base'] = '-'
         return batch
 
 

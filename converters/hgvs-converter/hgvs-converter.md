@@ -1,6 +1,6 @@
 # HGVS Converter
 
-Converts from a list of HGVS strings. This is enabled by a proxy api that converts HGVS strings to genomic coordinates using the HGVS python package.
+Converts from a list of HGVS strings. This is enabled by calling the ClinGen Allele Registry API to obtain the genomic coordinates from the HGVS string.
 
 Example Input:
 
