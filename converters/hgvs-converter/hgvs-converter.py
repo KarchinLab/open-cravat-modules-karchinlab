@@ -140,13 +140,13 @@ class CravatConverter(BaseConverter):
                 continue
 
             if 'genomicAlleles' not in result:
-                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {variant}"
+                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {hgvs_string}"
                 continue
 
             coordinate_list = result.get('genomicAlleles')
             hg38_coords = next((c for c in coordinate_list if c.get('referenceGenome', '') == 'GRCh38'), None)
             if not hg38_coords or 'coordinates' not in hg38_coords:
-                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {variant}"
+                variant['error'] = f"ClinGen Allele Registry response does not contain required field 'genomicAlleles' for variant: {hgvs_string}"
                 continue
 
             details = hg38_coords.get('coordinates')[0]
