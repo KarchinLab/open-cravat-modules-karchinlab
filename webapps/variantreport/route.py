@@ -15,24 +15,29 @@ def test (request):
     return jsonify({'result': 'success'})
 
 def get_live_annotation_post(request):
-    queries = request.json if request.is_json else request.form.to_dict()
-    if not queries:
-        return jsonify({'error': "Variant Information Required"}), 400
-    headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
-    confloader = ConfigLoader()
-    vr_config = confloader.get_module_conf('variantreport')
-    if 'oc_api_url' not in vr_config:
-        raise abort(500, description='"oc_api_url" not found in variantreport configuration.')
-    url = vr_config['oc_api_url']
-    annotators = vr_config['live_modules']
-    all_annotators = []
-    for a in annotators + queries.get('annotators', []):
-        if a not in all_annotators:
-            all_annotators.append(a)
-    queries['annotators'] = all_annotators
-    resp = requests.post(url=url, data=json.dumps(queries), headers=headers)
-    resp.raise_for_status()
-    return resp.json()
+    try:
+        queries = request.json if request.is_json else request.form.to_dict()
+        if not queries:
+            return jsonify({'error': "Variant Information Required"}), 400
+        headers = {'Content-type': 'application/json', 'Accept': 'text/plain'}
+        confloader = ConfigLoader()
+        vr_config = confloader.get_module_conf('variantreport')
+        if 'oc_api_url' not in vr_config:
+            raise abort(500, description='"oc_api_url" not found in variantreport configuration.')
+        url = vr_config['oc_api_url']
+        annotators = vr_config['live_modules']
+        all_annotators = []
+        for a in annotators + queries.get('annotators', []):
+            if a not in all_annotators:
+                all_annotators.append(a)
+        queries['annotators'] = all_annotators
+        resp = requests.post(url=url, data=json.dumps(queries), headers=headers)
+        resp.raise_for_status()
+        return resp.json()
+    except Exception as ex:
+        return  jsonify({'error': repr(ex)})
+
+
 
 def get_oncokb_annotation (request):
     global oncokb_conf

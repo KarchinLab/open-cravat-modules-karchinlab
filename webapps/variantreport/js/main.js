@@ -541,10 +541,11 @@ function submitAnnotate(inputChrom, inputPos, inputRef, inputAlt, assembly, inpu
         type: 'POST',
         url: url,
         data: params,
-        success: function(response) {
+        complete: function(xhr, status) {
+            let response = xhr['responseJSON'];
             annotData = response;
             annotData['base'] = annotData['crx'];
-            showAnnotation(response);
+            showAnnotation(response, status, xhr);
         }
     });
 }
@@ -654,7 +655,7 @@ function hideAlternateAlleles() {
     document.getElementById('alternate-variants').style.display = 'none';
 }
 
-function showAnnotation(response) {
+function showAnnotation(response, text, xhr) {
     let errorDiv = document.getElementById('annotation_errors');
     errorDiv.textContent = '';
     errorDiv.style.display = 'none';
@@ -664,8 +665,15 @@ function showAnnotation(response) {
     hideSpinner();
 
     if ('error' in response) {
+        let e = response['error'];
         errorDiv.style.display = 'block';
-        errorDiv.textContent = response['error'];
+        if (typeof e == 'string') {
+            errorDiv.textContent = response['error'];
+        } else if (typeof e == 'object') {
+            let status = decodeURIComponent(e['status']);
+            let detail = decodeURIComponent(e['detail']);
+            errorDiv.innerHTML = `<b>${status}</b><br /><span>${detail}</span>`;
+        }
         hideContentDiv();
         return;
     }
