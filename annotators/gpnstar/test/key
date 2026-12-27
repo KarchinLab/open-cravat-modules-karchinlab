@@ -1,0 +1,9 @@
+#Report level: variant
+Variant Annotation					GPN-Star-M		Variant Annotation
+Chrom	Position	Ref Base	Alt Base	Tags	Calibrated LLR	Calibrated absolute LLR	UID
+chr21	5010129	A	C		2.822	-1.959	1
+chr21	5010129	A	G		1.071	-1.071	2
+chr21	5010129	A	T		2.802	-2.04	3
+chr21	26844038	G	T		-0.691	0.691	4
+chr21	46699855	G	C		-0.022	0.022	5
+chr21	5010129	A	-				6

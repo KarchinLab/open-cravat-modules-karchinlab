@@ -1,0 +1,25 @@
+title: GPN-Star-M
+version: 0.1.0
+type: annotator
+level: variant
+datasource: "Song Lab GPN-Star hg38 m447-200m, 204d08a92bdf"
+description: Allele-specific, mutation-rate-calibrated genomic language model scores for hg38 coding and noncoding SNVs from the 447-mammal alignment.
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://huggingface.co/datasets/songlab/gpn-star-scores
+  citation: "Predicting genome-wide functional constraints with GPN-Star. Nature (2026). https://doi.org/10.1038/s41586-026-11005-5"
+output_columns:
+- name: llr
+  title: Calibrated LLR
+  type: float
+  width: 140
+  desc: Alternate versus reference log-likelihood ratio after mutation-rate calibration. More negative values suggest stronger constraint. Not a clinical probability.
+- name: abs_llr
+  title: Calibrated absolute LLR
+  type: float
+  width: 180
+  desc: Independently calibrated magnitude relative to neutral substitutions. Positive values indicate larger effects than neutral. This value can be negative.
+tags:
+- variant effect prediction
