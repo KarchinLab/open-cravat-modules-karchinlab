@@ -7,7 +7,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from build import verify
-from gpnstar import BASES, CHROMS, HEADER, STRIDE, CravatAnnotator
+from packed import BASES, CHROMS, HEADER, STRIDE, CravatAnnotator
 
 
 def check(chrom, source, data):

@@ -7,7 +7,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from build import convert, verify, FIELDS
-from gpnstar import BASES, CravatAnnotator, open_table
+from packed import BASES, CravatAnnotator, open_table
 
 
 class TestGPNStar(unittest.TestCase):

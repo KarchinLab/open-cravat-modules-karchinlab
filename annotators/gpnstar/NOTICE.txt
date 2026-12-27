@@ -1,0 +1,16 @@
+GPN-Star-M data attribution
+
+Song Lab, GPN-Star genome-wide scores, gpn-star-hg38-m447-200m.
+https://huggingface.co/datasets/songlab/gpn-star-scores
+Source revision 204d08a92bdf07117f5d869db667c45f9029ed48
+Dataset license Apache License 2.0, reproduced in LICENSE-2.0.txt.
+
+Karchin Lab converted the human mammalian model's Parquet allele rows to
+one BGZF-compressed row per covered position, added chr prefixes and
+indexed the files with Tabix. Both calibrated scores are retained in
+alternate allele order, using decimal representations that round-trip
+to the original Float32 values. No model weights are included.
+
+Ye C, Benegas G, Albors C, Li JC, Prillo S, Fields PD, Clarke B, Song YS.
+Predicting genome-wide functional constraints with GPN-Star.
+Nature 659, 141–150 (2026). https://doi.org/10.1038/s41586-026-11005-5

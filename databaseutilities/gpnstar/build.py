@@ -12,7 +12,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from gpnstar import BASES, CHROMS, HEADER, MAGIC, REVISION, STRIDE
+from packed import BASES, CHROMS, HEADER, MAGIC, REVISION, STRIDE
 
 ROOT = Path(__file__).resolve().parent
 URL = ("https://huggingface.co/datasets/songlab/gpn-star-scores/resolve/"

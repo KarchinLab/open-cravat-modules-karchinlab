@@ -1,0 +1,16 @@
+title: GPN-Star-M
+version: 0.1.0
+type: webviewerwidget
+required_annotator: gpnstar
+description: Compare the signed and magnitude scores for a GPN-Star-M substitution.
+developer:
+  name: Karchin Lab
+  organization: Johns Hopkins University
+  email: support@opencravat.org
+  website: https://opencravat.org
+  citation: https://doi.org/10.1038/s41586-026-11005-5
+tags:
+- visualization
+private: true
+release_note:
+  0.1.0: Initial GPN-Star-M variant widget.

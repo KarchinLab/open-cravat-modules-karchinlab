@@ -2,24 +2,35 @@ title: GPN-Star-M
 version: 0.1.0
 type: annotator
 level: variant
-datasource: "Song Lab GPN-Star hg38 m447-200m, 204d08a92bdf"
-description: Allele-specific, mutation-rate-calibrated genomic language model scores for hg38 coding and noncoding SNVs from the 447-mammal alignment.
+input_format: crv
+datasource: "hg38 · m447-200m"
+description: Evolutionary constraint for coding and noncoding SNVs.
+tags:
+- variant effect prediction
+requires:
+- wggpnstar
+pypi_dependency:
+- pytabix
 developer:
   name: Karchin Lab
   organization: Johns Hopkins University
   email: support@opencravat.org
   website: https://huggingface.co/datasets/songlab/gpn-star-scores
-  citation: "Predicting genome-wide functional constraints with GPN-Star. Nature (2026). https://doi.org/10.1038/s41586-026-11005-5"
+  citation: "Ye C, Benegas G, Albors C, Li JC, Prillo S, Fields PD, Clarke B, Song YS. Predicting genome-wide functional constraints with GPN-Star. Nature 659, 141–150 (2026). https://doi.org/10.1038/s41586-026-11005-5"
 output_columns:
 - name: llr
   title: Calibrated LLR
   type: float
   width: 140
-  desc: Alternate versus reference log-likelihood ratio after mutation-rate calibration. More negative values suggest stronger constraint. Not a clinical probability.
+  filterable: true
+  hidden: false
+  desc: Mutation-rate-calibrated log-likelihood ratio of ALT to REF. More negative values suggest stronger evolutionary constraint.
 - name: abs_llr
   title: Calibrated absolute LLR
   type: float
   width: 180
-  desc: Independently calibrated magnitude relative to neutral substitutions. Positive values indicate larger effects than neutral. This value can be negative.
-tags:
-- variant effect prediction
+  filterable: true
+  hidden: false
+  desc: Independently calibrated effect magnitude. Positive values exceed the neutral baseline. Negative values fall below it.
+release_note:
+  0.1.0: Initial GRCh38 implementation with chromosome-specific Tabix files and two calibrated scores.
